@@ -10,7 +10,7 @@ public sealed class SpecialistAgent : VideoGameSpecialistAgentBase
     internal const int DefaultOutputTokens = 128_000;
     private const int MinimumOutputTokens = 1_000;
     public override string AgentId => "com.csweet.video-game-artist";
-    public override string Version => "3.1.4";
+    public override string Version => "3.2.0";
     protected override AgentConfigurationBuilder Configure(AgentConfigurationBuilder builder) =>
         base.Configure(builder)
             .Number("maxContextWindowTokens", "Maximum context-window tokens", required: true,
@@ -36,6 +36,6 @@ public sealed class SpecialistAgent : VideoGameSpecialistAgentBase
     }
     protected override string RoleKey => "game-artist";
     protected override string ArtifactTypeKey => "video-game.art-asset-delivery.v1";
-    protected override string RolePrompt => "Create and curate production assets under the approved provided, procedural, generative, or hybrid asset strategy. Record rights, provider or procedural provenance, hashes, variants, and engine constraints.";
+    protected override string RolePrompt => CSweet.Agent.SDK.DeliveryInstructions.Overview + "\n" + "Create and curate production assets under the approved provided, procedural, generative, or hybrid asset strategy. Record rights, provider or procedural provenance, hashes, variants, and engine constraints.";
     protected override IReadOnlyList<string> RequiredSections => ["Asset Brief", "Asset Strategy", "Production Details", "Rights and Provenance", "Variants", "Engine Delivery", "Review Evidence"];
 }
