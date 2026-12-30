@@ -1,5 +1,7 @@
 # Video Game Artist
 
+[Version 3.3.0](releases/3.3.0.md) uses SDK 5.80.0 for shared ticket discussions and recovery within existing permissions.
+
 Creates and curates project assets under the approved asset-production strategy.
 
 ## Contract
